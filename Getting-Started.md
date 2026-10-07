@@ -4,7 +4,7 @@ Kumokura (雲蔵) is a high-performance, cross-platform S3 storage manager writt
 
 ---
 
-## 📦 Prerequisites & System Requirements
+## Prerequisites & System Requirements
 
 - **Go**: 1.24+ (Toolchain 1.26 recommended)
 - **CGO**: Required for native GUI compilation (OpenGL/Wayland/X11 headers on Linux). Zero CGO required for CLI and TUI if needed.
@@ -16,7 +16,7 @@ Kumokura (雲蔵) is a high-performance, cross-platform S3 storage manager writt
 
 ---
 
-## 🛠️ Building from Source
+## Building from Source
 
 Clone the repository and compile the binaries:
 
@@ -41,7 +41,7 @@ go install ./cmd/kumokura-tui
 
 ---
 
-## 🔑 Adding Storage Accounts
+## Adding Storage Accounts
 
 Kumokura stores all credentials securely using your operating system's native keyring (macOS Keychain, Windows Credential Manager, or Linux Secret Service) with zero plaintext disk leakage.
 
@@ -100,7 +100,7 @@ kumokura account test aws-prod
 
 ---
 
-## 🚀 Choosing Your Interface
+## Choosing Your Interface
 
 ### 1. Command-Line Interface (CLI)
 Ideal for shell scripts, cron jobs, and terminal automation.
@@ -134,7 +134,7 @@ kumokura-desktop
 
 ---
 
-## 📖 Next Steps
+## Next Steps
 
 - Explore [[Architecture]] to understand Kumokura's Hexagonal Design.
 - Review [[Transfer-Engine]] to see how multi-part chunking and buffer pools maximize bandwidth.

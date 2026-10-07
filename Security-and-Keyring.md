@@ -4,7 +4,7 @@ Security is a foundational pillar of Kumokura. S3 access keys, secret keys, and 
 
 ---
 
-## 🔒 Zero-Plaintext Credential Storage
+## Zero-Plaintext Credential Storage
 
 ```
 +-----------------------------------------------------------------------------------------+
@@ -47,7 +47,7 @@ Kumokura detects keyring absence and activates an encrypted file fallback:
 
 ---
 
-## 🛡️ Filesystem & Database Permissions
+## Filesystem & Database Permissions
 
 All local state created by Kumokura enforces strict POSIX filesystem permissions:
 - **Configuration & State Directory**: `~/.config/kumokura/` is created with mode `0700` (`drwx------`, user-only access).
@@ -56,7 +56,7 @@ All local state created by Kumokura enforces strict POSIX filesystem permissions
 
 ---
 
-## 🌐 Network & Transport Security
+## Network & Transport Security
 
 - **TLS 1.2+ Enforced**: Kumokura enforces TLS 1.2 as the minimum acceptable TLS protocol version across all HTTP transports; SSLv3, TLS 1.0, and TLS 1.1 are explicitly rejected.
 - **System CA Trust Store**: Standard system CA root certificates are loaded by default.
@@ -65,6 +65,6 @@ All local state created by Kumokura enforces strict POSIX filesystem permissions
 
 ---
 
-## 🔗 Related Pages
+## Related Pages
 - [[Specification-Account-Management]]
 - [[Architecture]]

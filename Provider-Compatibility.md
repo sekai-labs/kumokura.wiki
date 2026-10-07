@@ -4,21 +4,21 @@ Kumokura provides first-class support for standard S3 APIs across public cloud a
 
 ---
 
-## 📊 Comprehensive Provider Compatibility Matrix
+## Comprehensive Provider Compatibility Matrix
 
 | Provider | Addressing Style | Object Lock | Versioning | Multipart Uploads | Storage Classes | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **AWS S3** | Virtual-Hosted (Recommended) | ✅ Yes | ✅ Yes | ✅ Yes | Standard, IA, Glacier, Deep Archive, Express One Zone | Full canonical feature support |
-| **MinIO** | Path-Style (Recommended) | ✅ Yes | ✅ Yes | ✅ Yes | STANDARD | High-performance self-hosted S3 |
-| **Cloudflare R2** | Virtual-Hosted / Path-Style | ❌ No | ❌ No | ✅ Yes | STANDARD | Zero egress fee object storage |
-| **Wasabi** | Virtual-Hosted | ✅ Yes | ✅ Yes | ✅ Yes | STANDARD | Hot cloud storage, no egress fees |
-| **Backblaze B2** | Virtual-Hosted | ✅ Yes | ✅ Yes | ✅ Yes | STANDARD | S3-compatible API endpoint |
-| **Ceph Object Gateway** | Path-Style | ✅ Yes | ✅ Yes | ✅ Yes | STANDARD | RADOS Gateway S3 API |
-| **DigitalOcean Spaces** | Path-Style | ❌ No | ❌ No | ✅ Yes | STANDARD | High-availability droplet storage |
+| **AWS S3** | Virtual-Hosted (Recommended) | Yes | Yes | Yes | Standard, IA, Glacier, Deep Archive, Express One Zone | Full canonical feature support |
+| **MinIO** | Path-Style (Recommended) | Yes | Yes | Yes | STANDARD | High-performance self-hosted S3 |
+| **Cloudflare R2** | Virtual-Hosted / Path-Style | No | No | Yes | STANDARD | Zero egress fee object storage |
+| **Wasabi** | Virtual-Hosted | Yes | Yes | Yes | STANDARD | Hot cloud storage, no egress fees |
+| **Backblaze B2** | Virtual-Hosted | Yes | Yes | Yes | STANDARD | S3-compatible API endpoint |
+| **Ceph Object Gateway** | Path-Style | Yes | Yes | Yes | STANDARD | RADOS Gateway S3 API |
+| **DigitalOcean Spaces** | Path-Style | No | No | Yes | STANDARD | High-availability droplet storage |
 
 ---
 
-## 🛠️ Provider Details & Configuration Presets
+## Provider Details & Configuration Presets
 
 ### 1. Amazon Web Services (AWS S3)
 - **Addressing**: Virtual-hosted style (`https://<bucket>.s3.<region>.amazonaws.com`).
@@ -57,7 +57,7 @@ Kumokura provides first-class support for standard S3 APIs across public cloud a
 
 ---
 
-## ⚠️ Addressing Style Guidelines
+## Addressing Style Guidelines
 
 - **Virtual-Hosted Style**: `https://<bucket-name>.s3.<region>.amazonaws.com/<key>`  
   Bucket name forms the subdomain. Required for modern AWS buckets and modern DNS-compliant bucket names.

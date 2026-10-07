@@ -4,7 +4,7 @@ Kumokura is engineered following strict **Domain-Driven Design (DDD)** and **Hex
 
 ---
 
-## 🏛️ Hexagonal System Topology
+## Hexagonal System Topology
 
 ```
 +-----------------------------------------------------------------------------------------+
@@ -33,7 +33,7 @@ Kumokura is engineered following strict **Domain-Driven Design (DDD)** and **Hex
 
 ---
 
-## 📦 Layer Boundaries & Responsibilities
+## Layer Boundaries & Responsibilities
 
 ### 1. Presentation Layer (Driving Adapters)
 - **CLI (`cmd/kumokura`, `internal/adapters/cli/`)**: Built on Cobra and Viper. Translates shell arguments and flags into application use case calls. Emits formatted ASCII tables or structured JSON.
@@ -63,7 +63,7 @@ Kumokura is engineered following strict **Domain-Driven Design (DDD)** and **Hex
 
 ---
 
-## 🧩 Bounded Contexts
+## Bounded Contexts
 
 ### 1. Accounts & Credentials Context
 - Domain models: `Account`, `AccountType`, and `Credentials`.
@@ -89,7 +89,7 @@ Kumokura is engineered following strict **Domain-Driven Design (DDD)** and **Hex
 
 ---
 
-## 🔄 Data Flow for Transfers
+## Data Flow for Transfers
 
 ```
 [User Action: Upload 50GB File]
@@ -121,7 +121,7 @@ Kumokura is engineered following strict **Domain-Driven Design (DDD)** and **Hex
 
 ---
 
-## 🔗 Related Pages
+## Related Pages
 - [[ADR-0001-Architecture]]
 - [[Transfer-Engine]]
 - [[Security-and-Keyring]]

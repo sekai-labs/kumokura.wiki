@@ -7,7 +7,7 @@
 
 ---
 
-## 📊 Component Status Matrix
+## Component Status Matrix
 
 | Component | Status | Verification Detail |
 | :--- | :--- | :--- |
@@ -26,7 +26,7 @@
 
 ---
 
-## 🎯 Verification Highlights
+## Verification Highlights
 
 1. **Memory Ceiling Guarantee**: Transfer engine uses `sync.Pool` with an explicit memory semaphore cap, eliminating GC thrashing under high concurrency.
 2. **Crash Resumption**: Multipart checkpoints in SQLite WAL survive process termination and resume without re-transferring existing parts.

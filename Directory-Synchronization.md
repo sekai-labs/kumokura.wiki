@@ -4,7 +4,7 @@ Kumokura includes a built-in, high-performance directory synchronization engine 
 
 ---
 
-## 🚀 Core Capabilities
+## Core Capabilities
 
 1. **Flexible Sync Directions**:
    - `local-to-remote`: Mirror or update local folder tree to remote S3 prefix.
@@ -23,7 +23,7 @@ Kumokura includes a built-in, high-performance directory synchronization engine 
 
 ---
 
-## ⚙️ Three-Way Diff Planning Algorithm
+## Three-Way Diff Planning Algorithm
 
 The synchronization engine models differences using a lightweight operation graph:
 
@@ -75,7 +75,7 @@ type SyncItem struct {
 
 ---
 
-## 🛡️ Conflict Resolution Policies
+## Conflict Resolution Policies
 
 When running in bidirectional sync mode or when files have been modified concurrently on both ends:
 
@@ -88,7 +88,7 @@ When running in bidirectional sync mode or when files have been modified concurr
 
 ---
 
-## 🔍 Pattern Filtering
+## Pattern Filtering
 
 Kumokura supports standard Unix glob syntax for selective synchronization:
 
@@ -103,7 +103,7 @@ kumokura sync ./project-repo s3://my-backup/repo/ \
 
 ---
 
-## 🔗 Related Pages
+## Related Pages
 - [[Specification-Directory-Sync]]
 - [[Transfer-Engine]]
 - [[CLI-Reference]]

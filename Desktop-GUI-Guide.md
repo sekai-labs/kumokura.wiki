@@ -4,7 +4,7 @@ The Kumokura Desktop GUI is a lightweight, cross-platform native workstation app
 
 ---
 
-## 🚀 Launching the Desktop GUI
+## Launching the Desktop GUI
 
 # Build and launch the native desktop application:
 make build
@@ -15,7 +15,7 @@ go run -tags wayland ./cmd/kumokura-desktop
 
 ---
 
-## 🖥️ User Interface Overview
+## User Interface Overview
 
 ```
 +-----------------------------------------------------------------------------------------+
@@ -66,7 +66,7 @@ go run -tags wayland ./cmd/kumokura-desktop
 
 ---
 
-## ⚙️ Account Management Modal
+## Account Management Modal
 
 Click the **Accounts** menu or press `Cmd/Ctrl + ,` to open the visual account manager:
 1. **Add Account**: Select a preset (AWS, MinIO, Cloudflare R2, Wasabi, Backblaze B2, or Generic S3).
@@ -76,7 +76,7 @@ Click the **Accounts** menu or press `Cmd/Ctrl + ,` to open the visual account m
 
 ---
 
-## 🔔 Native Desktop Integrations
+## Native Desktop Integrations
 
 - **Pure Go Native Architecture**: Rendered via hardware-accelerated OpenGL / Metal / Wayland / X11 pipelines with zero webview overhead.
 - **File Dialogs**: Native OS file and directory picker dialogues powered by Fyne dialog services.

@@ -4,7 +4,7 @@ This document provides a comprehensive comparative evaluation of Kumokura agains
 
 ---
 
-## 🧭 Executive Summary
+## Executive Summary
 
 Object storage management tools have historically fallen into three fragmented categories:
 
@@ -19,33 +19,33 @@ Object storage management tools have historically fallen into three fragmented c
 
 ---
 
-## 📊 Comprehensive Feature Comparison Matrix
+## Comprehensive Feature Comparison Matrix
 
 | Category | Capability / Feature | S3 Browser | Cyberduck | rclone | MinIO mc | s5cmd | AWS CLI | Kumokura |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Essential** | Multi-Platform (Linux, macOS, Win) | ❌ Win only | ⚠️ No Linux GUI | ✅ | ✅ | ✅ | ✅ | **✅ (All 3 OS)** |
+| **Essential** | Multi-Platform (Linux, macOS, Win) | No Win only | Partial No Linux GUI | Yes | Yes | Yes | Yes | **Yes (All 3 OS)** |
 | **Essential** | Interface Modalities | GUI only | GUI + CLI | CLI + Web | CLI only | CLI only | CLI only | **GUI + TUI + CLI** |
-| **Essential** | S3 API Compatibility (SigV4) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **✅** |
-| **Essential** | Custom Endpoints (MinIO, R2, Wasabi)| ✅ | ✅ | ✅ | ✅ | ⚠️ Flag only | ⚠️ Flag only | **✅ Native Presets**|
-| **Essential** | Path-Style & Virtual-Hosted Addressing| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **✅ Auto & Manual** |
-| **Essential** | Bucket Operations (List, Create, Del)| ✅ | ✅ | ✅ | ✅ | ⚠️ Basic | ✅ | **✅** |
-| **Essential** | Object CRUD (Upload, Download, Del) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **✅** |
-| **Essential** | Multipart Upload (>5MB objects) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | **✅ Adaptive Chunks**|
-| **Important** | Secure Credential Storage (OS Keyring)| ⚠️ DPAPI only | ✅ Keychain/CredMgr| ❌ Plaintext/Enc file| ❌ Plaintext file| ❌ Env/Conf only| ❌ Plaintext file| **✅ OS Keyring + AES Fallback** |
-| **Important** | Interactive Terminal Dashboard (TUI) | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | **✅ Bubble Tea v2 (gh-dash)** |
-| **Important** | Modern Desktop GUI (Dark Mode, Tray) | ❌ Outdated Win32 | ⚠️ Cluttered | ❌ | ❌ | ❌ | ❌ | **✅ Fyne v2 Native (<60MB RAM)** |
-| **Important** | Real-time Transfer Queue Visualizer | ⚠️ Separate dialog | ⚠️ High latency | ❌ CLI text only | ❌ | ❌ | ❌ | **✅ High-fps Drawer** |
-| **Important** | Crash-Resilient Transfer Checkpointing| ⚠️ Basic resume | ⚠️ Limited | ✅ Checkpoints | ⚠️ | ❌ | ⚠️ | **✅ SQLite WAL Ledger** |
-| **Important** | S3 Object Versioning Management | ✅ | ⚠️ Basic | ⚠️ Flags | ✅ | ❌ | ✅ | **✅ Inspect/Restore/Purge** |
-| **Important** | Presigned URL Generation | ✅ | ✅ | ⚠️ Link cmd | ✅ | ❌ | ✅ | **✅ Configurable TTL** |
-| **Important** | Object Metadata & Custom Headers | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | **✅ Full Inspector** |
-| **Advanced** | Adaptive Dynamic Concurrency | ❌ Static threads | ❌ Static threads | ⚠️ Manual flag | ⚠️ | ✅ Go Pool | ❌ Static | **✅ Dynamic AIMD** |
-| **Advanced** | Memory-Bounded Chunk Buffer Pool | ❌ | ❌ JVM GC spikes | ✅ Memory pools | ✅ | ✅ | ⚠️ | **✅ `sync.Pool` Bound** |
-| **Advanced** | Bidirectional & Mirror Directory Sync | ❌ | ⚠️ Sync dialog | ✅ `sync`/`bisync` | ✅ `mirror` | ⚠️ Sync cmd | ⚠️ Sync basic | **✅ ETag/ModTime/Size** |
+| **Essential** | S3 API Compatibility (SigV4) | Yes | Yes | Yes | Yes | Yes | Yes | **Yes** |
+| **Essential** | Custom Endpoints (MinIO, R2, Wasabi)| Yes | Yes | Yes | Yes | Partial Flag only | Partial Flag only | **Yes Native Presets**|
+| **Essential** | Path-Style & Virtual-Hosted Addressing| Yes | Yes | Yes | Yes | Yes | Yes | **Yes Auto & Manual** |
+| **Essential** | Bucket Operations (List, Create, Del)| Yes | Yes | Yes | Yes | Partial Basic | Yes | **Yes** |
+| **Essential** | Object CRUD (Upload, Download, Del) | Yes | Yes | Yes | Yes | Yes | Yes | **Yes** |
+| **Essential** | Multipart Upload (>5MB objects) | Yes | Yes | Yes | Yes | Yes | Yes | **Yes Adaptive Chunks**|
+| **Important** | Secure Credential Storage (OS Keyring)| Partial DPAPI only | Yes Keychain/CredMgr| No Plaintext/Enc file| No Plaintext file| No Env/Conf only| No Plaintext file| **Yes OS Keyring + AES Fallback** |
+| **Important** | Interactive Terminal Dashboard (TUI) | No | No | No | No | No | No | **Yes Bubble Tea v2 (gh-dash)** |
+| **Important** | Modern Desktop GUI (Dark Mode, Tray) | No Outdated Win32 | Partial Cluttered | No | No | No | No | **Yes Fyne v2 Native (<60MB RAM)** |
+| **Important** | Real-time Transfer Queue Visualizer | Partial Separate dialog | Partial High latency | No CLI text only | No | No | No | **Yes High-fps Drawer** |
+| **Important** | Crash-Resilient Transfer Checkpointing| Partial Basic resume | Partial Limited | Yes Checkpoints | Partial | No | Partial | **Yes SQLite WAL Ledger** |
+| **Important** | S3 Object Versioning Management | Yes | Partial Basic | Partial Flags | Yes | No | Yes | **Yes Inspect/Restore/Purge** |
+| **Important** | Presigned URL Generation | Yes | Yes | Partial Link cmd | Yes | No | Yes | **Yes Configurable TTL** |
+| **Important** | Object Metadata & Custom Headers | Yes | Yes | Yes | Yes | No | Yes | **Yes Full Inspector** |
+| **Advanced** | Adaptive Dynamic Concurrency | No Static threads | No Static threads | Partial Manual flag | Partial | Yes Go Pool | No Static | **Yes Dynamic AIMD** |
+| **Advanced** | Memory-Bounded Chunk Buffer Pool | No | No JVM GC spikes | Yes Memory pools | Yes | Yes | Partial | **Yes `sync.Pool` Bound** |
+| **Advanced** | Bidirectional & Mirror Directory Sync | No | Partial Sync dialog | Yes `sync`/`bisync` | Yes `mirror` | Partial Sync cmd | Partial Sync basic | **Yes ETag/ModTime/Size** |
 
 ---
 
-## 🥊 In-Depth Competitor Breakdown
+## In-Depth Competitor Breakdown
 
 ### 1. S3 Browser
 - **Pros**: Mature AWS feature coverage, multi-part chunking on Windows.
@@ -69,7 +69,7 @@ Object storage management tools have historically fallen into three fragmented c
 
 ---
 
-## 💡 The Kumokura Advantage
+## The Kumokura Advantage
 
 Kumokura achieves asymmetric advantage through four foundational pillars:
 
@@ -86,7 +86,7 @@ Kumokura achieves asymmetric advantage through four foundational pillars:
 
 ---
 
-## 🔗 Related Pages
+## Related Pages
 - [[Benchmarking-and-Performance]]
 - [[Architecture]]
 - [[ADR-0001-Architecture]]

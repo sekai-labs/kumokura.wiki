@@ -4,7 +4,7 @@ The Kumokura Terminal User Interface (`kumokura-tui` or `kumokura tui`) provides
 
 ---
 
-## 🚀 Launching the TUI
+## Launching the TUI
 
 ```bash
 # Launch directly using the standalone TUI binary
@@ -16,7 +16,7 @@ kumokura tui
 
 ---
 
-## 🖥️ Screen Layout Anatomy
+## Screen Layout Anatomy
 
 The interface is structured into three clean functional zones:
 
@@ -50,7 +50,7 @@ The interface is structured into three clean functional zones:
 
 ---
 
-## ⌨️ Complete Keymap & Shortcuts
+## Complete Keymap & Shortcuts
 
 ### Global Navigation
 
@@ -91,7 +91,7 @@ The interface is structured into three clean functional zones:
 
 ---
 
-## 📱 Responsive Degradation
+## Responsive Degradation
 
 Kumokura automatically adjusts its visual layout based on terminal window dimensions received via `tea.WindowSizeMsg`:
 
@@ -102,6 +102,6 @@ Kumokura automatically adjusts its visual layout based on terminal window dimens
 
 ---
 
-## 📋 Clipboard Integration (OSC 52)
+## Clipboard Integration (OSC 52)
 
 When generating presigned URLs or copying object S3 URIs (`s3://bucket/key`), Kumokura uses **OSC 52 escape sequences**. This allows clipboard copy operations to work seamlessly even over remote SSH sessions and inside `tmux`.

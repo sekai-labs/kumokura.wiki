@@ -4,7 +4,7 @@ Kumokura provides a POSIX-compliant, scriptable command-line interface (`kumokur
 
 ---
 
-## 📌 Global Syntax
+## Global Syntax
 
 ```bash
 kumokura [command] [subcommand] [flags]
@@ -35,7 +35,7 @@ kumokura [command] [subcommand] [flags]
 
 ---
 
-## 📂 Command Hierarchy
+## Command Hierarchy
 
 ### `account` — Manage Accounts & Credentials
 

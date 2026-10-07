@@ -4,7 +4,7 @@ The Kumokura Transfer Engine is responsible for moving gigabytes and terabytes o
 
 ---
 
-## 🎯 Architecture Overview
+## Architecture Overview
 
 ```
 +-----------------------------------------------------------------------------------------+
@@ -35,7 +35,7 @@ The Kumokura Transfer Engine is responsible for moving gigabytes and terabytes o
 
 ---
 
-## ⚡ Core Engine Features
+## Core Engine Features
 
 ### 1. Bimodal Worker Scheduling
 Small files and giant files experience completely different operational bottlenecks:
@@ -136,7 +136,7 @@ CREATE TABLE IF NOT EXISTS transfer_parts (
 
 ---
 
-## 🔗 Related Pages
+## Related Pages
 - [[ADR-0002-Transfer-Engine]]
 - [[Specification-Transfer-Engine]]
 - [[Benchmarking-and-Performance]]

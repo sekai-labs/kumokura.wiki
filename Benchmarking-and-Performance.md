@@ -4,7 +4,7 @@ To validate that Kumokura matches and outperforms industry-standard tools like `
 
 ---
 
-## 🏎️ Performance Goals & Bottlenecks
+## Performance Goals & Bottlenecks
 
 High-throughput object storage operations face unique bottlenecks distinct from local disk I/O:
 
@@ -27,7 +27,7 @@ High-throughput object storage operations face unique bottlenecks distinct from 
 
 ---
 
-## 📊 Standard Workload Definitions
+## Standard Workload Definitions
 
 | Workload | Dataset Profile | Primary Bottleneck Tested | Target Metric |
 | :--- | :--- | :--- | :--- |
@@ -38,7 +38,7 @@ High-throughput object storage operations face unique bottlenecks distinct from 
 
 ---
 
-## 🧪 Test Environment Architecture
+## Test Environment Architecture
 
 ```
 +-----------------------------------------------------------------------------------------+
@@ -60,7 +60,7 @@ High-throughput object storage operations face unique bottlenecks distinct from 
 
 ---
 
-## 📈 Running the Benchmarks
+## Running the Benchmarks
 
 To execute the automated performance test suite locally:
 
@@ -74,7 +74,7 @@ go test -v -tags wayland -run TestPerformanceHighConcurrencyThroughput ./tests/p
 
 ---
 
-## 🔗 Related Pages
+## Related Pages
 - [[Transfer-Engine]]
 - [[Research-and-Competitor-Analysis]]
 - [[ADR-0002-Transfer-Engine]]

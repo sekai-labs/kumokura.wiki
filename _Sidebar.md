@@ -1,17 +1,17 @@
 # Kumokura Wiki Navigation
 
-### 🏠 Overview
+### Overview
 * [[Home]]
 * [[Getting-Started]]
 * [[Project-Status]]
 
-### 🖥️ User Guides & Surfaces
+### User Guides & Surfaces
 * [[CLI-Reference]]
 * [[TUI-Guide]]
 * [[Desktop-GUI-Guide]]
 * [[Provider-Compatibility]]
 
-### ⚡ Engines & Architecture
+### Engines & Architecture
 * [[Architecture]]
 * [[Transfer-Engine]]
 * [[Directory-Synchronization]]
@@ -19,7 +19,7 @@
 * [[Benchmarking-and-Performance]]
 * [[Research-and-Competitor-Analysis]]
 
-### 📐 Specifications
+### Specifications
 * [[Specification-Constitution]]
 * [[Specification-Account-Management]]
 * [[Specification-Storage-Providers]]
@@ -30,7 +30,7 @@
 * [[Specification-TUI]]
 * [[Specification-GUI]]
 
-### 🏛️ Architecture Decisions (ADR)
+### Architecture Decisions (ADR)
 * [[ADR-0001-Architecture]]
 * [[ADR-0002-Transfer-Engine]]
 * [[ADR-0003-TUI-Design]]
