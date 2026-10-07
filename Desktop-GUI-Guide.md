@@ -1,0 +1,84 @@
+# Kumokura Desktop GUI Guide
+
+The Kumokura Desktop GUI is a lightweight, cross-platform native workstation application built with **Fyne v2** (`fyne.io/fyne/v2`). Consuming **< 60MB RAM** at idle, it provides full native desktop performance, pure Go integration, and zero webview or npm dependencies.
+
+---
+
+## 🚀 Launching the Desktop GUI
+
+# Build and launch the native desktop application:
+make build
+./bin/kumokura-desktop
+
+# Or run directly via Go:
+go run -tags wayland ./cmd/kumokura-desktop
+
+---
+
+## 🖥️ User Interface Overview
+
+```
++-----------------------------------------------------------------------------------------+
+| [Accounts v]  s3://assets-production/images/2026/          [Search Objects...] [Theme] | <- Header
++-----------------------+-------------------------------------------------+---------------+
+| ACCOUNTS & BUCKETS    | OBJECT EXPLORER                                 | DETAILS       |
+| v AWS Production      | [Upload] [Download] [New Folder] [Delete]       | Name: logo.png|
+|   > assets-production |                                                 | Size: 450 KB  |
+|   > backups-daily     | Name               Size     Storage   Modified  | ETag: "a1b2c" |
+|   > public-web        | [DIR] thumbnails/  --       --        --        | Type: image/png|
+| > MinIO Local         | [OBJ] logo.png     450 KB   STANDARD  10m ago   |               |
+| > Cloudflare R2       | [OBJ] banner.webp  1.2 MB   STANDARD  2h ago    | [Presign URL] |
++-----------------------+-------------------------------------------------+---------------+
+| TRANSFERS (2 Active, 12.4 MB/s): [=======>                ] 45%         [^ Expand]      | <- Transfer Drawer
++-----------------------------------------------------------------------------------------+
+```
+
+### 1. Header Bar
+- **Account Selector**: Dropdown to switch between configured S3 providers (AWS, MinIO, Cloudflare R2, Wasabi, etc.).
+- **Selected Bucket & Path**: Visual badge and hierarchy indicator showing the current active bucket and prefix.
+- **Instant Search**: Real-time filtering for files in the current view.
+- **Theme Selector**: Toggle between native dark mode and light mode themes.
+
+### 2. Left Navigation Sidebar
+- **Storage Profiles**: Expand or collapse configured cloud accounts.
+- **Bucket List**: Displays all buckets associated with the active account, with storage size and region indicators.
+- **Transfers Badge**: Badge counter showing active, queued, and completed jobs.
+
+### 3. High-Density Object Explorer
+- **Folder Traversal**: Double-click any directory row to descend into virtual folder prefixes.
+- **Multi-Select**: Hold `Shift` or `Ctrl` / `Cmd` to select multiple objects for batch operations.
+- **Context Menu**: Right-click any object to access operations: Download, Copy S3 URI, Generate Presigned URL, Edit Metadata, Delete.
+
+### 4. Drag-and-Drop Uploads
+- Drag files or entire folder trees from macOS Finder, Windows Explorer, or Linux File Managers (Nautilus, Dolphin, Thunar) directly into the object explorer table.
+- Kumokura automatically recursively scans folders and queues multipart uploads.
+
+### 5. Details Drawer (Collapsible Right Panel)
+- Inspect object metadata headers (`Content-Type`, `Cache-Control`, `x-amz-meta-*`).
+- View exact byte sizes, MD5/ETag checksums, and storage classes.
+- One-click Presigned URL generation with configurable time-to-live (1 min to 7 days).
+
+### 6. Real-Time Transfer Drawer (Bottom Drawer)
+- Live transfer speed gauges in **MiB/s**.
+- Per-part visual progress chips for large multipart transfers.
+- Transfer controls: **Pause**, **Resume**, and **Cancel** buttons.
+- Full transfer history loaded directly from the embedded SQLite WAL ledger.
+
+---
+
+## ⚙️ Account Management Modal
+
+Click the **Accounts** menu or press `Cmd/Ctrl + ,` to open the visual account manager:
+1. **Add Account**: Select a preset (AWS, MinIO, Cloudflare R2, Wasabi, Backblaze B2, or Generic S3).
+2. **Endpoint Configuration**: Auto-fills standard endpoints with options to toggle Path-Style addressing.
+3. **Connection Tester**: Click **Test Connection** to verify credentials and endpoint reachability before saving.
+4. **Credential Security**: Credentials entered in the modal are dispatched directly to the Go backend and persisted into the OS Keyring.
+
+---
+
+## 🔔 Native Desktop Integrations
+
+- **Pure Go Native Architecture**: Rendered via hardware-accelerated OpenGL / Metal / Wayland / X11 pipelines with zero webview overhead.
+- **File Dialogs**: Native OS file and directory picker dialogues powered by Fyne dialog services.
+- **Clipboard**: Native OS clipboard integration for S3 URIs, object keys, and generated presigned URLs.
+- **Tray Mode**: Desktop system tray support during background operations.
