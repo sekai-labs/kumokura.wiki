@@ -85,13 +85,22 @@ The interface is structured into three clean functional zones:
 | `d` | Download selected object(s) or folder prefix to local filesystem |
 | `x` / `Delete` | Prompt confirmation to delete selected object(s) or bucket |
 | `p` | Generate presigned URL dialog (configurable expiration duration, OSC 52 copy) |
-| `i` | Toggle Object Metadata & Tags Inspector Drawer / Preview |
+| `i` | Open Bucket Actions/Properties modal on Buckets pane, or Object Metadata & Tags Inspector on Objects pane |
 | `m` | Trigger Server-Side Move / Copy dialog |
 | `Space` | Toggle multi-item selection checkbox (`[x]`) on highlighted object or folder |
 | `a` / `Ctrl+a` | Select all visible objects and folders in current directory |
 | `c` | Clear all active multi-selections |
 | `o` | Open selected media (image/video/audio) in default external system player/viewer |
 
+### Bucket Actions & Inspector Modal (`i` or `Enter`)
+
+When focused on the **Buckets** pane (Left Pane):
+- Pressing `i` (or `Enter`) opens the **Bucket Actions Modal** with dedicated options:
+  - **Inspect / Properties**: Queries remote S3 API to display the bucket's region, creation date, total object count, and cumulative byte size.
+  - **Edit Bucket Settings**: View and modify bucket configuration settings.
+  - **Empty Bucket**: Fast batch purge workflow confirming and wiping all objects and prefixes inside the bucket.
+  - **Delete Bucket**: Confirmation prompt to delete an empty bucket.
+- Use `j`/`k` to navigate options and `Enter` to execute. Press `Escape` to close modals.
 ### Multi-Select & Bulk Operations
 
 Within the Object Explorer:
@@ -125,6 +134,11 @@ When pressing `u` within the Object Explorer, Kumokura activates an interactive 
 | `Enter` / `u` / `y` | Confirm staged selection and dispatch high-speed concurrent upload |
 | `Esc` / `q` | Dismiss and cancel file picker |
 
+### Relative Upload Path Nesting
+
+When uploading via the Yazi file picker or file staging:
+- **Cursor/Folder Location Aware**: If your cursor is positioned on a directory prefix or you are currently navigating inside directory `a/`, uploading folder `b` automatically nests the contents under `a/b/`.
+- **Target Prefix Indicator**: The file picker header and upload notifications display the exact destination path (`s3://bucket/a/...`), ensuring predictable directory hierarchy preservation.
 ---
 
 ## Real-Time Transfer Telemetry & Concurrency

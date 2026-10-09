@@ -42,8 +42,12 @@ go run -tags wayland ./cmd/kumokura-desktop
 ### 2. Left Navigation Sidebar
 - **Storage Profiles**: Expand or collapse configured cloud accounts.
 - **Bucket List**: Displays all buckets associated with the active account, with storage size and region indicators.
+- **Bucket Context Menu & Actions**: Right-click any bucket (or click the **Actions** button in the sidebar) to open a context action menu:
+  - **Inspect / Properties**: Detailed modal displaying bucket name, region, creation timestamp, object count, total size, versioning status, server-side encryption algorithm, and lifecycle rule counts.
+  - **Edit / Settings**: View and adjust bucket configuration parameters.
+  - **Empty Bucket**: Fast batch purge modal to delete all contained objects and prefixes while preserving the bucket container.
+  - **Delete Bucket**: Confirmation prompt to permanently remove empty buckets.
 - **Transfers Badge**: Badge counter showing active, queued, and completed jobs.
-
 ### 3. High-Density Object Explorer
 - **Robust Table Rendering & Ellipsis Fix**: Table cells use anchored container border layouts (`container.NewBorder`), preventing zero-width collapses or premature `...` truncation. Object keys, sizes, storage classes, and modification dates render across their full allocated column widths across both light and dark theme configurations.
 - **Multi-Select**: Hold `Shift` or `Ctrl` / `Cmd` to select multiple objects for batch operations.
@@ -54,10 +58,9 @@ go run -tags wayland ./cmd/kumokura-desktop
 - **Video & Audio Badges**: Video and audio assets are flagged with format and media badges.
 - **External Player Launch**: Click **Open External** (or context menu) to open any selected file or media item with the system's default viewer or player (`xdg-open`, `open`, or `start`).
 
-### 5. Drag-and-Drop Uploads
-- Drag files or entire folder trees from macOS Finder, Windows Explorer, or Linux File Managers (Nautilus, Dolphin, Thunar) directly into the object explorer table.
-- Kumokura automatically recursively scans folders and queues multipart uploads.
-
+### 5. Folder Operations & Nested Relative Uploads
+- **Recursive Folder Deletion**: Selecting any virtual directory/folder item (e.g. `images/`) and clicking **Delete** (or pressing `Delete`) prompts for confirmation and recursively batch-deletes all contained sub-keys and trailing directory markers.
+- **Cursor-Relative Nested Uploads**: When uploading folders or files, uploads respect your active folder position. For example, uploading a folder named `b` while browsing inside folder `a` automatically places the contents under `a/b/`. Drag-and-drop and folder picker dialogs automatically preserve this nesting.
 ### 6. Details Drawer (Collapsible Right Panel)
 - Inspect object metadata headers (`Content-Type`, `Cache-Control`, `x-amz-meta-*`).
 - View exact byte sizes, MD5/ETag checksums, and storage classes.
