@@ -81,15 +81,47 @@ The interface is structured into three clean functional zones:
 
 | Key | Action |
 | :--- | :--- |
-| `u` | Upload a file or directory from local disk to current prefix |
-| `d` | Download selected object(s) to local filesystem |
+| `u` | Launch the Yazi-style 3-column Miller Columns file & folder picker |
+| `d` | Download selected object(s) or folder prefix to local filesystem |
 | `x` / `Delete` | Prompt confirmation to delete selected object or bucket |
-| `p` | Generate presigned URL dialog (configurable expiration) |
+| `p` | Generate presigned URL dialog (configurable expiration duration, OSC 52 copy) |
 | `i` | Toggle Object Metadata & Tags Inspector Drawer |
 | `m` | Trigger Server-Side Move / Copy dialog |
 | `Space` | Toggle multi-item selection for batch operations |
 
 ---
+
+## Yazi-Style 3-Column Miller Columns File & Folder Picker (`u`)
+
+When pressing `u` within the Object Explorer, Kumokura activates an interactive 3-column Miller Columns picker:
+
+| Keybinding | Function |
+| :--- | :--- |
+| `h` / `Left` / `Backspace` | Ascend to parent directory (`../`) |
+| `l` / `Right` | Descend into highlighted directory |
+| `j` / `Down` | Move cursor down |
+| `k` / `Up` | Move cursor up |
+| `Space` | Toggle multi-item selection checkbox (`[x]`) |
+| `a` | Select / deselect all items in active directory |
+| `Tab` | Toggle directory upload mode (uploads folder entity itself) |
+| `Enter` / `u` / `y` | Confirm staged selection and dispatch high-speed concurrent upload |
+| `Esc` / `q` | Dismiss and cancel file picker |
+
+---
+
+## Real-Time Transfer Telemetry & Concurrency
+
+- **500ms Active Polling**: Transfer progress updates (throughput, bytes transferred, job state) refresh every 500ms via asynchronous Bubble Tea commands.
+- **Multi-Worker Upload Pipeline**: Uploads execute over worker-pool pipelines, streaming data chunks concurrently with memory-bounded buffers.
+- **Terminal Cleanliness**: Standard library `log` output is redirected to `io.Discard` (unless `KUMOKURA_LOG_FILE` is defined), preventing any escape-sequence corruption or debug log leakage on the alt-screen terminal.
+
+---
+
+## Responsive Object Table & Visual Alignment
+
+- **Dynamic Viewport Pagination**: Automatically indicates current scrolling offsets with `[start-end/total]` indicators.
+- **ANSI Cell Width & Multi-Byte Safety**: Terminal cell width calculations use rune-aware metrics (`lipgloss.Width`), ensuring multi-byte Unicode strings and emoji folder indicators (`📁`, `📄`) do not break table alignment.
+- **Clean Truncation**: Overflow text is safely truncated at character boundaries with trailing ellipsis (`…`), avoiding broken ANSI sequences.
 
 ## Responsive Degradation
 

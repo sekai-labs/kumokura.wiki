@@ -46,9 +46,10 @@ go run -tags wayland ./cmd/kumokura-desktop
 
 ### 3. High-Density Object Explorer
 - **Folder Traversal**: Double-click any directory row to descend into virtual folder prefixes.
+- **Robust Table Rendering**: Table cells use anchored container border layouts (`container.NewBorder`), preventing zero-width collapses or whiteout text across both light and dark theme configurations.
 - **Multi-Select**: Hold `Shift` or `Ctrl` / `Cmd` to select multiple objects for batch operations.
 - **Context Menu**: Right-click any object to access operations: Download, Copy S3 URI, Generate Presigned URL, Edit Metadata, Delete.
-
+- **Clean Notifications**: Unobtrusive toast alerts for critical operations without spamming notifications on routine actions like opening or browsing buckets.
 ### 4. Drag-and-Drop Uploads
 - Drag files or entire folder trees from macOS Finder, Windows Explorer, or Linux File Managers (Nautilus, Dolphin, Thunar) directly into the object explorer table.
 - Kumokura automatically recursively scans folders and queues multipart uploads.
