@@ -83,12 +83,30 @@ The interface is structured into three clean functional zones:
 | :--- | :--- |
 | `u` | Launch the Yazi-style 3-column Miller Columns file & folder picker |
 | `d` | Download selected object(s) or folder prefix to local filesystem |
-| `x` / `Delete` | Prompt confirmation to delete selected object or bucket |
+| `x` / `Delete` | Prompt confirmation to delete selected object(s) or bucket |
 | `p` | Generate presigned URL dialog (configurable expiration duration, OSC 52 copy) |
-| `i` | Toggle Object Metadata & Tags Inspector Drawer |
+| `i` | Toggle Object Metadata & Tags Inspector Drawer / Preview |
 | `m` | Trigger Server-Side Move / Copy dialog |
-| `Space` | Toggle multi-item selection for batch operations |
+| `Space` | Toggle multi-item selection checkbox (`[x]`) on highlighted object or folder |
+| `a` / `Ctrl+a` | Select all visible objects and folders in current directory |
+| `c` | Clear all active multi-selections |
+| `o` | Open selected media (image/video/audio) in default external system player/viewer |
 
+### Multi-Select & Bulk Operations
+
+Within the Object Explorer:
+- Press `Space` to toggle selection on individual objects or directory prefixes. Selected items are flagged with `[x]`.
+- Press `a` or `Ctrl+a` to select all visible objects and directories in the current folder.
+- Press `c` to deselect all items.
+- When items are selected, bulk actions are automatically engaged:
+  - **Download (`d`)**: Prompts for a destination folder and downloads all selected objects concurrently.
+  - **Delete (`x` / `Delete`)**: Shows a confirmation modal listing the count of selected items before performing batch deletion.
+  - **Presign (`p`)**: Batch generates presigned URLs for all selected objects and copies the links to clipboard.
+
+### Media Preview & External Player Launch
+
+- **Inspector Detection (`i`)**: Highlighting an image (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.bmp`, `.svg`) or video/audio (`.mp4`, `.mkv`, `.mov`, `.webm`, `.mp3`, etc.) displays media badges and decoded dimensions/format in the inspector panel.
+- **External Launch (`o`)**: Pressing `o` on an object downloads the asset to a temporary cache file and invokes the default desktop viewer (`xdg-open` on Linux/Wayland, `open` on macOS, `start` on Windows).
 ---
 
 ## Yazi-Style 3-Column Miller Columns File & Folder Picker (`u`)

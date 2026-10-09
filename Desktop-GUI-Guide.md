@@ -45,20 +45,24 @@ go run -tags wayland ./cmd/kumokura-desktop
 - **Transfers Badge**: Badge counter showing active, queued, and completed jobs.
 
 ### 3. High-Density Object Explorer
-- **Folder Traversal**: Double-click any directory row to descend into virtual folder prefixes.
-- **Robust Table Rendering**: Table cells use anchored container border layouts (`container.NewBorder`), preventing zero-width collapses or whiteout text across both light and dark theme configurations.
+- **Robust Table Rendering & Ellipsis Fix**: Table cells use anchored container border layouts (`container.NewBorder`), preventing zero-width collapses or premature `...` truncation. Object keys, sizes, storage classes, and modification dates render across their full allocated column widths across both light and dark theme configurations.
 - **Multi-Select**: Hold `Shift` or `Ctrl` / `Cmd` to select multiple objects for batch operations.
 - **Context Menu**: Right-click any object to access operations: Download, Copy S3 URI, Generate Presigned URL, Edit Metadata, Delete.
 - **Clean Notifications**: Unobtrusive toast alerts for critical operations without spamming notifications on routine actions like opening or browsing buckets.
-### 4. Drag-and-Drop Uploads
+### 4. Media Preview & External Player
+- **Image Previews**: Selecting an image (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.bmp`, `.svg`) displays a contained image thumbnail directly in the Details panel. Clicking the thumbnail or "Full Preview" opens a high-resolution preview modal with zoom/aspect-fit display.
+- **Video & Audio Badges**: Video and audio assets are flagged with format and media badges.
+- **External Player Launch**: Click **Open External** (or context menu) to open any selected file or media item with the system's default viewer or player (`xdg-open`, `open`, or `start`).
+
+### 5. Drag-and-Drop Uploads
 - Drag files or entire folder trees from macOS Finder, Windows Explorer, or Linux File Managers (Nautilus, Dolphin, Thunar) directly into the object explorer table.
 - Kumokura automatically recursively scans folders and queues multipart uploads.
 
-### 5. Details Drawer (Collapsible Right Panel)
+### 6. Details Drawer (Collapsible Right Panel)
 - Inspect object metadata headers (`Content-Type`, `Cache-Control`, `x-amz-meta-*`).
 - View exact byte sizes, MD5/ETag checksums, and storage classes.
+- Embedded media thumbnail previews and external application launcher.
 - One-click Presigned URL generation with configurable time-to-live (1 min to 7 days).
-
 ### 6. Real-Time Transfer Drawer (Bottom Drawer)
 - Live transfer speed gauges in **MiB/s**.
 - Per-part visual progress chips for large multipart transfers.
